@@ -11,7 +11,8 @@ function readInitialLang(): Lang {
   } catch {
     /* 隐私模式下 localStorage 可能不可用 */
   }
-  return "zh";
+  // 英文原版优先：未选择过语言时保持英文，中文是主动开启的辅助语言。
+  return "en";
 }
 
 type I18nContextValue = {
@@ -22,9 +23,9 @@ type I18nContextValue = {
 };
 
 const I18nContext = React.createContext<I18nContextValue>({
-  lang: "zh",
+  lang: "en",
   setLang: () => {},
-  t: (text) => ZH[text] ?? text,
+  t: (text) => text,
 });
 
 export function useI18n(): I18nContextValue {
@@ -32,7 +33,7 @@ export function useI18n(): I18nContextValue {
 }
 
 /**
- * 界面双语层。默认中文，选择记在 localStorage。
+ * 界面双语层。默认英文原版，中文是需要主动开启的辅助语言，选择记在 localStorage。
  * 切换时先还原英文原文，再按需重新翻译，保证 DOM 与 React 的虚拟 DOM 不打架。
  */
 export function I18nProvider({ children }: { children: React.ReactNode }) {

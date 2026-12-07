@@ -19,19 +19,6 @@ export function LanguageToggle({ className }: { className?: string }) {
     >
       <button
         type="button"
-        onClick={() => setLang("zh")}
-        aria-pressed={lang === "zh"}
-        className={cn(
-          "rounded px-2 py-1 leading-none transition-colors",
-          lang === "zh"
-            ? "bg-primary text-primary-foreground"
-            : "text-muted-foreground hover:text-foreground",
-        )}
-      >
-        中文
-      </button>
-      <button
-        type="button"
         onClick={() => setLang("en")}
         aria-pressed={lang === "en"}
         className={cn(
@@ -42,6 +29,19 @@ export function LanguageToggle({ className }: { className?: string }) {
         )}
       >
         EN
+      </button>
+      <button
+        type="button"
+        onClick={() => setLang("zh")}
+        aria-pressed={lang === "zh"}
+        className={cn(
+          "rounded px-2 py-1 leading-none transition-colors",
+          lang === "zh"
+            ? "bg-primary text-primary-foreground"
+            : "text-muted-foreground hover:text-foreground",
+        )}
+      >
+        中文
       </button>
     </div>
   );
