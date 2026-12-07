@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { Btn } from "@/client/components/optic";
+import { LanguageToggle } from "@/client/i18n/LanguageToggle";
 import { OpticFinish } from "@/client/features/optic/OpticFinish";
 import {
   getCurrentAuthRedirect,
@@ -224,6 +225,11 @@ export function AuthPageShell({ children }: { children: React.ReactNode }) {
     // the overflow with no way to scroll to it.
     <div className="o-area-auth flex h-[100dvh] flex-col items-center overflow-y-auto p-4">
       <OpticFinish />
+      <div className="pointer-events-none fixed top-3 right-3 z-50">
+        <div className="pointer-events-auto">
+          <LanguageToggle />
+        </div>
+      </div>
       <div className="m-auto flex w-full flex-col items-center">{children}</div>
     </div>
   );

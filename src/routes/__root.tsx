@@ -20,6 +20,7 @@ import { runtimeAuthModeScript } from "@/lib/auth-mode";
 import { NotFound } from "@/client/components/NotFound";
 import { PrivacyBootstrap } from "@/client/components/PrivacyChoices";
 import { TooltipProvider } from "@/client/components/ui/tooltip";
+import { I18nProvider } from "@/client/i18n/I18nProvider";
 import appCss from "@/client/styles/app.css?url";
 import { Toaster } from "sonner";
 import { queryClient } from "@/client/tanstack-db";
@@ -121,32 +122,34 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <ClientOnly>
-          <QueryClientProvider client={queryClient}>
-            <IconContext.Provider value={ICON_DEFAULTS}>
-              <TooltipProvider>
-                <PrivacyBootstrap />
-                {children}
-                <ExportToSheetsModal />
-                <Toaster
-                  position="bottom-right"
-                  mobileOffset={{ bottom: 100 }}
-                />
-                {showDevtools ? (
-                  <TanStackDevtools
-                    config={{ position: "bottom-right" }}
-                    eventBusConfig={{ connectToServerBus: true }}
-                    plugins={[
-                      {
-                        name: "TanStack Router",
-                        render: <TanStackRouterDevtoolsPanel />,
-                        defaultOpen: true,
-                      },
-                    ]}
+          <I18nProvider>
+            <QueryClientProvider client={queryClient}>
+              <IconContext.Provider value={ICON_DEFAULTS}>
+                <TooltipProvider>
+                  <PrivacyBootstrap />
+                  {children}
+                  <ExportToSheetsModal />
+                  <Toaster
+                    position="bottom-right"
+                    mobileOffset={{ bottom: 100 }}
                   />
-                ) : null}
-              </TooltipProvider>
-            </IconContext.Provider>
-          </QueryClientProvider>
+                  {showDevtools ? (
+                    <TanStackDevtools
+                      config={{ position: "bottom-right" }}
+                      eventBusConfig={{ connectToServerBus: true }}
+                      plugins={[
+                        {
+                          name: "TanStack Router",
+                          render: <TanStackRouterDevtoolsPanel />,
+                          defaultOpen: true,
+                        },
+                      ]}
+                    />
+                  ) : null}
+                </TooltipProvider>
+              </IconContext.Provider>
+            </QueryClientProvider>
+          </I18nProvider>
         </ClientOnly>
         <Scripts />
       </body>

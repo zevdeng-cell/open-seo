@@ -27,6 +27,7 @@ import {
   SamSidebarPanel,
 } from "@/client/features/sam/SamSidebarPanel";
 import { ThemePreferenceRadio } from "@/client/components/ThemePreferenceMenuItems";
+import { LanguageToggle } from "@/client/i18n/LanguageToggle";
 import { getStandardErrorMessage } from "@/client/lib/error-messages";
 import { signOutAndRedirect, useSession } from "@/lib/auth-client";
 import {
@@ -277,6 +278,9 @@ function AccountFooter({ ready }: { ready: boolean }) {
   return (
     <UiSidebarFooter className="gap-0 border-t border-sidebar-border pb-safe">
       <SidebarMenu>
+        <SidebarMenuItem className="px-1 py-1">
+          <LanguageToggle />
+        </SidebarMenuItem>
         <SidebarNavLink
           icon={QuestionIcon}
           label="Help & Community"
